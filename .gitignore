@@ -1,3 +1,6 @@
 
 *.db
 .vscode/
+
+*.db
+.vscode/
