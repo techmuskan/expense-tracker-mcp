@@ -1,14 +1,20 @@
 import os
 import sqlite3
+import tempfile
 from datetime import date
 from pathlib import Path
 from typing import Any
 
-DEFAULT_DB_PATH = Path(__file__).resolve().parents[2] / "expenses.db"
+# Prefer the project database locally, but fall back to a writable temporary
+# directory when the application source (such as /app in FastMCP Cloud) is
+# mounted read-only.
+PROJECT_DB_PATH = Path(__file__).resolve().parents[2] / "expenses.db"
+DEFAULT_DB_PATH = PROJECT_DB_PATH if os.access(PROJECT_DB_PATH.parent, os.W_OK) else Path(tempfile.gettempdir()) / "expenses.db"
 DB_PATH = Path(os.environ.get("EXPENSE_DB_PATH", DEFAULT_DB_PATH)).expanduser()
 
 
 def get_conn() -> sqlite3.Connection:
+    DB_PATH.parent.mkdir(parents=True, exist_ok=True)
     conn = sqlite3.connect(DB_PATH)
     conn.row_factory = sqlite3.Row
     return conn

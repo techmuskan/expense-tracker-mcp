@@ -175,3 +175,8 @@ The repository includes `fastmcp.json`, which declares the cloud entry point and
 installs this project through `pyproject.toml`. In FastMCP Cloud, deploy the
 `main` branch and use the root `fastmcp.json` configuration. The MCP endpoint is
 `https://<deployment-name>.fastmcp.app/mcp`.
+
+FastMCP Cloud's `/app` directory is read-only, so the included configuration
+uses `/tmp/expenses.db`. This lets the service start, but the database is
+temporary and may reset after a restart or redeploy. Use `EXPENSE_DB_PATH` with
+persistent storage, or migrate to a managed database, for durable records.
