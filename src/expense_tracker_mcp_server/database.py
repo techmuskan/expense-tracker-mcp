@@ -1,9 +1,11 @@
+import os
 import sqlite3
 from datetime import date
 from pathlib import Path
 from typing import Any
 
-DB_PATH = Path(__file__).resolve().parents[2] / "expenses.db"
+DEFAULT_DB_PATH = Path(__file__).resolve().parents[2] / "expenses.db"
+DB_PATH = Path(os.environ.get("EXPENSE_DB_PATH", DEFAULT_DB_PATH)).expanduser()
 
 
 def get_conn() -> sqlite3.Connection:

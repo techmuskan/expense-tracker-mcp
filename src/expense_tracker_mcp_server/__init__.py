@@ -1,2 +1,5 @@
 def main() -> None:
-    print("Hello from expense-tracker-mcp-server!")
+    """Start the Expense Tracker MCP server."""
+    from .server import main as run_server
+
+    run_server()

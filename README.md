@@ -111,14 +111,14 @@ uv sync
 ### 3. Run the server (STDIO)
 
 ```bash
-uv run python -m fastmcp.cli run src/expense_tracker_mcp_server/server.py
+uv run expense-tracker-mcp-server
 
 ```
 
 *(Or run over Streamable HTTP on port `8000`:)*
 
 ```bash
-uv run python -m fastmcp.cli run src/expense_tracker_mcp_server/server.py --transport http --port 8000
+MCP_TRANSPORT=streamable-http PORT=8000 uv run expense-tracker-mcp-server
 
 ```
 
@@ -135,9 +135,7 @@ Add the server configuration to your `claude_desktop_config.json` (pointing dire
       "command": "C:\\path\\to\\expense-tracker-mcp\\.venv\\Scripts\\python.exe",
       "args": [
         "-m",
-        "fastmcp.cli",
-        "run",
-        "C:\\path\\to\\expense-tracker-mcp\\src\\expense_tracker_mcp_server\\server.py"
+        "expense_tracker_mcp_server"
       ]
     }
   }
@@ -153,3 +151,20 @@ Restart Claude Desktop after saving the configuration file.
 * *"Set my monthly Food budget to ₹2,000."*
 * *"Show my category-wise spending report for 2026-12."*
 * *"Delete expense #2."*
+
+---
+
+## Docker deployment
+
+The image serves Streamable HTTP at `/mcp` on port `8000`. SQLite must be stored
+on a persistent volume or its contents will be lost whenever the container is recreated.
+
+```bash
+docker build -t expense-tracker-mcp .
+docker run --rm -p 8000:8000 -v expense-data:/data expense-tracker-mcp
+```
+
+Connect an MCP client to `http://localhost:8000/mcp`. For a cloud platform, expose
+port `8000` and mount persistent storage at `/data` (or set `EXPENSE_DB_PATH` to a
+path on that platform's persistent disk). A health check is available at
+`http://localhost:8000/health`.

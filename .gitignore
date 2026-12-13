@@ -1,6 +1,5 @@
 
 *.db
 .vscode/
-
-*.db
-.vscode/
+__pycache__/
+*.py[cod]
