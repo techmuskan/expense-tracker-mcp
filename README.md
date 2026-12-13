@@ -168,3 +168,10 @@ Connect an MCP client to `http://localhost:8000/mcp`. For a cloud platform, expo
 port `8000` and mount persistent storage at `/data` (or set `EXPENSE_DB_PATH` to a
 path on that platform's persistent disk). A health check is available at
 `http://localhost:8000/health`.
+
+## FastMCP Cloud deployment
+
+The repository includes `fastmcp.json`, which declares the cloud entry point and
+installs this project through `pyproject.toml`. In FastMCP Cloud, deploy the
+`main` branch and use the root `fastmcp.json` configuration. The MCP endpoint is
+`https://<deployment-name>.fastmcp.app/mcp`.
